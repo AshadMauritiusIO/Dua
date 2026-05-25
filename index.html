@@ -1,0 +1,554 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Supplication for Soul Purification</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+--primary-emerald: #064e3b;
+--light-emerald: #0f766e;
+--accent-gold: #b45309;
+--soft-gold: #f59e0b;
+--cream-bg: #fdfbf7;
+--dark-text: #1e293b;
+--card-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.05), 0 8px 10px -6px rgba(0, 0, 0, 0.05);
+--transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+* {
+box-sizing: border-box;
+margin: 0;
+padding: 0;
+}
+
+body {
+font-family: 'Montserrat', sans-serif;
+background-color: var(--cream-bg);
+color: var(--dark-text);
+line-height: 1.6;
+padding-bottom: 60px;
+}
+
+/* Geometric Header Elements */
+header {
+background: linear-gradient(135deg, #022c22 0%, var(--primary-emerald) 100%);
+color: white;
+text-align: center;
+padding: 60px 20px;
+position: relative;
+border-bottom: 6px solid var(--accent-gold);
+overflow: hidden;
+}
+
+header::before {
+content: "";
+position: absolute;
+top: 0; left: 0; right: 0; bottom: 0;
+opacity: 0.07;
+/* Simple vector geometric repeat via SVG string */
+background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='60' viewBox='0 0 60 60'%3E%3Cpath d='M30 0 L60 30 L30 60 L0 30 Z' fill='none' stroke='%23fff' stroke-width='2'/%3E%3C/svg%3E");
+}
+
+header h1 {
+font-size: 2.2rem;
+font-weight: 600;
+margin-bottom: 10px;
+letter-spacing: 1px;
+}
+
+header p {
+font-weight: 300;
+color: #ccfbf1;
+font-size: 1.1rem;
+}
+
+/* Centralized Layout Container */
+.container {
+max-width: 1000px;
+margin: 0 auto;
+padding: 0 20px;
+}
+
+/* Landing View: Main Arabic Script Card */
+.main-script-card {
+background: white;
+border: 2px solid #f3f4f6;
+border-radius: 20px;
+padding: 40px;
+margin: -30px auto 40px auto;
+box-shadow: var(--card-shadow);
+position: relative;
+z-index: 10;
+}
+
+.arabic-display {
+font-family: 'Amiri', serif;
+font-size: 2.5rem;
+color: var(--primary-emerald);
+text-align: center;
+direction: rtl;
+line-height: 2.2;
+margin-bottom: 25px;
+word-spacing: 4px;
+}
+
+.translation-display {
+text-align: center;
+font-size: 1.1rem;
+color: #475569;
+font-style: italic;
+max-width: 800px;
+margin: 0 auto;
+}
+
+/* Tabbed Navigation Menu */
+.nav-menu {
+display: flex;
+justify-content: center;
+gap: 10px;
+margin-bottom: 40px;
+flex-wrap: wrap;
+}
+
+.nav-btn {
+background: white;
+border: 1.5px solid var(--primary-emerald);
+color: var(--primary-emerald);
+padding: 12px 24px;
+border-radius: 30px;
+font-family: 'Montserrat', sans-serif;
+font-weight: 600;
+font-size: 0.9rem;
+cursor: pointer;
+transition: var(--transition-smooth);
+box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+}
+
+.nav-btn:hover, .nav-btn.active {
+background-color: var(--primary-emerald);
+color: white;
+transform: translateY(-2px);
+}
+
+/* Section Visibility Switching */
+.content-section {
+display: none;
+animation: fadeIn 0.4s ease-out forwards;
+}
+
+.content-section.active-section {
+display: block;
+}
+
+@keyframes fadeIn {
+from { opacity: 0; transform: translateY(10px); }
+to { opacity: 1; transform: translateY(0); }
+}
+
+/* Section Headings */
+.section-title {
+color: var(--primary-emerald);
+font-size: 1.6rem;
+margin-bottom: 25px;
+border-left: 4px solid var(--accent-gold);
+padding-left: 15px;
+font-weight: 600;
+}
+
+/* Card / Table Grid Styles */
+.breakdown-row {
+background: white;
+border-radius: 15px;
+padding: 25px;
+margin-bottom: 20px;
+box-shadow: var(--card-shadow);
+border-right: 5px solid var(--primary-emerald);
+display: grid;
+grid-template-columns: 1fr;
+gap: 15px;
+}
+
+@media (min-width: 768px) {
+.breakdown-row {
+grid-template-columns: 1.2fr 1.2fr 2fr;
+align-items: center;
+}
+}
+
+.row-arabic {
+font-family: 'Amiri', serif;
+font-size: 2rem;
+color: var(--primary-emerald);
+direction: rtl;
+}
+
+.row-translit {
+font-weight: 600;
+color: var(--accent-gold);
+font-size: 1rem;
+}
+
+.row-english {
+color: var(--dark-text);
+font-size: 0.95rem;
+}
+
+/* Drill-down / Tap & Reveal Interaction */
+.reveal-card {
+background: white;
+border-radius: 15px;
+margin-bottom: 15px;
+box-shadow: var(--card-shadow);
+overflow: hidden;
+border: 1px solid #f1f5f9;
+}
+
+.reveal-header {
+padding: 20px 25px;
+background: #f8fafc;
+cursor: pointer;
+display: flex;
+justify-content: space-between;
+align-items: center;
+font-weight: 600;
+color: var(--primary-emerald);
+transition: var(--transition-smooth);
+user-select: none;
+}
+
+.reveal-header:hover {
+background: #f1f5f9;
+}
+
+.reveal-header .root-badge {
+background: #ccfbf1;
+color: #115e59;
+padding: 4px 12px;
+border-radius: 20px;
+font-family: 'Amiri', serif;
+font-size: 1.2rem;
+font-weight: bold;
+}
+
+.reveal-body {
+max-height: 0;
+overflow: hidden;
+transition: max-height 0.3s ease-out;
+background: white;
+}
+
+.reveal-body-content {
+padding: 25px;
+border-top: 1px solid #f1f5f9;
+font-size: 0.95rem;
+color: #475569;
+}
+
+.reveal-body-content strong {
+color: var(--accent-gold);
+}
+
+/* Info Grid for Context/Roadmap */
+.info-grid {
+display: grid;
+grid-template-columns: 1fr;
+gap: 20px;
+}
+
+@media (min-width: 768px) {
+.info-grid {
+grid-template-columns: 1fr 1fr;
+}
+}
+
+.info-card {
+background: white;
+border-radius: 15px;
+padding: 25px;
+box-shadow: var(--card-shadow);
+border-top: 4px solid var(--accent-gold);
+}
+
+.info-card h3 {
+color: var(--primary-emerald);
+margin-bottom: 12px;
+font-size: 1.15rem;
+}
+
+.info-card p, .info-card li {
+font-size: 0.95rem;
+color: #475569;
+}
+
+.info-card ul {
+margin-left: 20px;
+margin-top: 10px;
+}
+
+.info-card li {
+margin-bottom: 8px;
+}
+
+/* Decorative icon helper styles */
+.icon-indicator {
+font-size: 0.8rem;
+transition: transform 0.3s ease;
+}
+.reveal-card.open .icon-indicator {
+transform: rotate(180deg);
+}
+</style>
+</head>
+<body>
+
+<header>
+<div class="container">
+<h1>Supplication for Soul Purification</h1>
+<p>The Full Prophetic Du'a of Zayd bin Arqam (Sahih Muslim)</p>
+</div>
+</header>
+
+<div class="container">
+<div class="main-script-card">
+<div class="arabic-display">
+اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنَ الْعَجْزِ وَالْكَسَلِ، وَالْجُبْنِ وَالْبُخْلِ، وَالْهَرَمِ، وَعَذَابِ الْقَبْرِ، اللَّهُمَّ آتِ نَفْسِي تَقْوَاهَا، وَزَكِّهَا أَنْتَ خَيْرُ مَنْ زَكَّاهَا، أَنْتَ وَلِيُّهَا وَمَوْلَاهَا، اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنْ عِلْمٍ لَا يَنْفَعُ، وَمِنْ قَلْبٍ لَا يَخْشَعُ، وَمِنْ نَفْسٍ لَا تَشْبَعُ، وَمِنْ دَعْوَةٍ لَا يُسْتَجَابُ لَهَا
+</div>
+<div class="translation-display">
+"O Allah, I seek refuge in You from incapacity and laziness, from cowardice and miserliness, from decrepitude, and from the punishment of the grave. O Allah, grant my soul its piety, and purify it, for You are the best of those who purify it; You are its Guardian and its Protector. O Allah, I seek refuge in You from knowledge that does not benefit, from a heart that is not humble, from a soul that is never satisfied, and from a supplication that is not answered."
+</div>
+</div>
+
+<div class="nav-menu">
+<button class="nav-btn active" onclick="switchSection('breakdown', this)">Verse Breakdown</button>
+<button class="nav-btn" onclick="switchSection('roots', this)">Roots & Divine Names</button>
+<button class="nav-btn" onclick="switchSection('meanings', this)">Deep Meanings</button>
+</div>
+
+<div id="breakdown" class="content-section active-section">
+<h2 class="section-title">Line-by-Line Translation & Transliteration</h2>
+
+<div class="breakdown-row">
+<div class="row-arabic">اللَّهُمَّ إِنِّي أَعُوذُ بِكَ</div>
+<div class="row-translit">Allahumma inni a'udhu bika</div>
+<div class="row-english">O Allah, I seek refuge in You</div>
+</div>
+<div class="breakdown-row">
+<div class="row-arabic">مِنَ الْعَجْزِ وَالْكَسَلِ</div>
+<div class="row-translit">minal-'ajzi wal-kasal</div>
+<div class="row-english">from incapacity and laziness,</div>
+</div>
+<div class="breakdown-row">
+<div class="row-arabic">وَالْجُبْنِ وَالْبُخْلِ</div>
+<div class="row-translit">wal-jubni wal-bukhl</div>
+<div class="row-english">from cowardice and miserliness,</div>
+</div>
+<div class="breakdown-row">
+<div class="row-arabic">وَالْهَرَمِ، وَعَذَابِ الْقَبْرِ</div>
+<div class="row-translit">wal-harami, wa 'adhabhil-qabr</div>
+<div class="row-english">from decrepitude, and the punishment of the grave.</div>
+</div>
+<div class="breakdown-row">
+<div class="row-arabic">اللَّهُمَّ آتِ نَفْسِي تَقْوَاهَا</div>
+<div class="row-translit">Allahumma aati nafsi taqwaha</div>
+<div class="row-english">O Allah, grant my soul its piety,</div>
+</div>
+<div class="breakdown-row">
+<div class="row-arabic">وَزَكِّهَا أَنْتَ خَيْرُ مَنْ زَكَّاهَا</div>
+<div class="row-translit">wa zakkiha anta khayru man zakkaha</div>
+<div class="row-english">and purify it, for You are the best to purify it;</div>
+</div>
+<div class="breakdown-row">
+<div class="row-arabic">أَنْتَ وَلِيُّهَا وَمَوْلَاهَا</div>
+<div class="row-translit">anta waliyyuha wa mawlaha</div>
+<div class="row-english">You are its Guardian and its Protector.</div>
+</div>
+<div class="breakdown-row">
+<div class="row-arabic">اللَّهُمَّ إِنِّي أَعُوذُ بِكَ</div>
+<div class="row-translit">Allahumma inni a'udhu bika</div>
+<div class="row-english">O Allah, I seek refuge in You</div>
+</div>
+<div class="breakdown-row">
+<div class="row-arabic">مِنْ عِلْمٍ لَا يَنْفَعُ</div>
+<div class="row-translit">min 'ilmin la yanfa'</div>
+<div class="row-english">from knowledge that does not benefit,</div>
+</div>
+<div class="breakdown-row">
+<div class="row-arabic">وَمِنْ قَلْبٍ لَا يَخْشَعُ</div>
+<div class="row-translit">wa min qalbin la yakhsha'</div>
+<div class="row-english">from a heart that is not humble,</div>
+</div>
+<div class="breakdown-row">
+<div class="row-arabic">وَمِنْ نَفْسٍ لَا تَشْبَعُ</div>
+<div class="row-translit">wa min nafsin la tashba'</div>
+<div class="row-english">from a soul that is never satisfied,</div>
+</div>
+<div class="breakdown-row">
+<div class="row-arabic">وَمِنْ دَعْوَةٍ لَا يُسْتَجَابُ لَهَا</div>
+<div class="row-translit">wa min da'watin la yustajabu laha</div>
+<div class="row-english">and from a prayer that is not answered.</div>
+</div>
+</div>
+
+<div id="roots" class="content-section">
+<h2 class="section-title">Linguistic Roots & Connections to Asma ul-Husna</h2>
+<p style="margin-bottom: 20px; color:#64748b;">Tap each element below to uncover the root connection and corresponding attributes of Allah:</p>
+
+<div class="reveal-card">
+<div class="reveal-header" onclick="toggleReveal(this)">
+<span>أَعُوذُ (Seek Refuge)</span>
+<span class="root-badge">ع - و - ذ</span>
+<span class="icon-indicator">▼</span>
+</div>
+<div class="reveal-body">
+<div class="reveal-body-content">
+Connected to <strong>Al-Mu'adh (The Refuger)</strong> & <strong>Al-Mani' (The Preventer/Protector)</strong>. By invoking this root, you are appealing to the Divine Attribute that shields and saves servants from external harms.
+</div>
+</div>
+</div>
+
+<div class="reveal-card">
+<div class="reveal-header" onclick="toggleReveal(this)">
+<span>تَقْوَاهَا (Its Piety)</span>
+<span class="root-badge">و - ق - ي</span>
+<span class="icon-indicator">▼</span>
+</div>
+<div class="reveal-body">
+<div class="reveal-body-content">
+Connected to <strong>Al-Waqi (The Ultimate Shield)</strong>. While Taqwa is the barrier we strive to build against wrongdoing, the capability to maintain it is granted purely by the Ultimate Protector.
+</div>
+</div>
+</div>
+
+<div class="reveal-card">
+<div class="reveal-header" onclick="toggleReveal(this)">
+<span>وَزَكِّهَا (Purify It)</span>
+<span class="root-badge">ز - ك - ي</span>
+<span class="icon-indicator">▼</span>
+</div>
+<div class="reveal-body">
+<div class="reveal-body-content">
+Connected to <strong>Al-Zaki (The Pure / Purifier)</strong>. Morphologically, this root means to grow or purify. Allah is the source of all spiritual progress, pruning the ego to expand internal virtues.
+</div>
+</div>
+</div>
+
+<div class="reveal-card">
+<div class="reveal-header" onclick="toggleReveal(this)">
+<span>وَلِيُّهَا & مَوْلَاهَا (Guardian & Protector)</span>
+<span class="root-badge">و - ل - ي</span>
+<span class="icon-indicator">▼</span>
+</div>
+<div class="reveal-body">
+<div class="reveal-body-content">
+Direct links to the Beautiful Names <strong>Al-Wali (The Protecting Associate)</strong> and <strong>Al-Maula (The Master/Patron)</strong>. The root means "closeness without barrier," highlighting our absolute reliance on Him to manage our inner state.
+</div>
+</div>
+</div>
+
+<div class="reveal-card">
+<div class="reveal-header" onclick="toggleReveal(this)">
+<span>عِلْمٍ (Knowledge)</span>
+<span class="root-badge">ع - ل - م</span>
+<span class="icon-indicator">▼</span>
+</div>
+<div class="reveal-body">
+<div class="reveal-body-content">
+Connected to <strong>Al-'Alim (The All-Knowing)</strong>. We turn away from unbeneficial knowledge by turning toward the One whose divine knowledge is perfect, whole, and universally beneficial.
+</div>
+</div>
+</div>
+
+<div class="reveal-card">
+<div class="reveal-header" onclick="toggleReveal(this)">
+<span>يُسْتَجَابُ (Is Answered)</span>
+<span class="root-badge">ج - و - ب</span>
+<span class="icon-indicator">▼</span>
+</div>
+<div class="reveal-body">
+<div class="reveal-body-content">
+Direct connection to <strong>Al-Mujib (The Responder to Prayer)</strong>. Utilized here in the passive voice pattern (Istif'al) to denote the humble human action of seeking a divine response from the only One who inherently responds.
+</div>
+</div>
+</div>
+</div>
+
+<div id="meanings" class="content-section">
+<h2 class="section-title">Context & Spiritual Roadmaps</h2>
+
+<div class="info-grid">
+<div class="info-card">
+<h3>The Structure of the Du'a</h3>
+<p>This supplication is structurally built around three profound movements:</p>
+<ul>
+<li><strong>Physical Refuges:</strong> Seeking the life energy to avoid laziness, helplessness, and the extreme weaknesses of old age.</li>
+<li><strong>The Core Soul Request:</strong> Seeking internal Tazkiyah (growth and cleansing) so the soul mirrors its inherent design.</li>
+<li><strong>The Spiritual Refuges:</strong> Rejecting hard hearts, greed, useless data, and disconnected communication channels.</li>
+</ul>
+</div>
+
+<div class="info-card">
+<h3>Quranic Foundations</h3>
+<p>The phrasing of self-purification within the Du'a directly mirrors <strong>Surah Ash-Shams (91:7-10)</strong>:</p>
+<p style="margin-top:10px; font-style:italic; padding-left:10px; border-left:2px solid var(--accent-gold);">
+"And [by] the soul and He who proportioned it... He has succeeded who purifies it, And he has failed who instills it [with corruption]."
+</p>
+</div>
+
+<div class="info-card">
+<h3>When to Practice and Recite</h3>
+<p>Because this prayer cleanses and focuses the mind, it is highly recommended to engage with it:</p>
+<ul>
+<li>During <strong>Sujud</strong> (prostration) inside regular or voluntary prayers.</li>
+<li>As part of morning or evening remembrance cycles (<strong>Adhkar</strong>).</li>
+<li>Whenever you feel emotionally spent or experience low spiritual drive.</li>
+</ul>
+</div>
+
+<div class="info-card">
+<h3>Grammar & Writing Insights</h3>
+<p>If you are exploring the calligraphy or structural writing of this text:</p>
+<ul>
+<li>The initial vowel <strong>آ</strong> (Madda) in <em>Aati</em> is an extended dual vowel beat.</li>
+<li>The <strong>ّ</strong> (Shadda) on <em>Allahumma</em> and <em>Zakkiha</em> doubles the weight of those consonants.</li>
+<li>The repeating suffix pronoun <strong>ـهَا</strong> (ha) addresses the Arabic noun <em>Nafs</em> (soul), which is feminine.</li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+
+<script>
+function switchSection(sectionId, element) {
+// Hide all sections
+const sections = document.querySelectorAll('.content-section');
+sections.forEach(sec => sec.classList.remove('active-section'));
+
+// Deactivate all buttons
+const buttons = document.querySelectorAll('.nav-btn');
+buttons.forEach(btn => btn.classList.remove('active'));
+
+// Activate selected elements
+document.getElementById(sectionId).classList.add('active-section');
+element.classList.add('active');
+}
+
+function toggleReveal(headerElement) {
+const card = headerElement.parentElement;
+const body = headerElement.nextElementSibling;
+
+card.classList.toggle('open');
+
+if (card.classList.contains('open')) {
+body.style.maxHeight = body.scrollHeight + "px";
+} else {
+body.style.maxHeight = "0px";
+}
+}
+</script>
+</body>
+</html>
